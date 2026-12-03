@@ -159,7 +159,7 @@ For later frontend changes:
 git status
 node --check app.js
 git add index.html styles.css app.js google_apps_script DEPLOY.md README.md convert_responses_for_scoring.py
- git diff --cached --stat
+git diff --cached --stat
 git commit -m "Update listening test"
 git push origin main
 ```
