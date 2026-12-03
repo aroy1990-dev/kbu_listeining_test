@@ -8,7 +8,6 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
   const params = new URLSearchParams(window.location.search);
   const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
   const LISTS = ["1", "2", "3", "4"];
-  const assignedList = LISTS.includes(params.get("list")) ? params.get("list") : "";
   const assignedId = params.get("pid") || "";
   const CSV_COLUMNS = ["kit_id", "rater_id", "list", "trial_id", "position", "choice", "wrong_instrument", "fluency", "plays_A", "plays_B", "time", "submitted_at"];
   let kit;
@@ -19,6 +18,8 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
   let storageProblem = false;
   let syncInFlight = null;
   let retryTimer = null;
+  let participantId = "";
+  let assigning = false;
 
   function esc(value) {
     return String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -85,7 +86,7 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
 
   function progressPayload(action) {
     return { kit_id: kit.kit_id, rater_id: session.rater_id, list: session.list, started: session.started,
-      protocol: 2, action, revision: syncState().revision, order: [...session.order],
+      protocol: 3, action, revision: syncState().revision, order: [...session.order],
       responses: session.order.map(id => session.answers[id]).filter(hasActivity)
         .map(answer => ({ ...answer, time: answer.time || session.started })) };
   }
@@ -110,7 +111,7 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
       if (!response.ok) throw new Error("The saving service could not be reached.");
       const result = await response.json();
       if (result.status !== "ok") throw new Error(result.message || "Saving was not confirmed.");
-      if (result.protocol !== 2) throw new Error("The study team's saving service needs an update.");
+      if (result.protocol !== 3 || result.participant_rows !== 1) throw new Error("The study team's saving service needs an update.");
       if (result.kit_id !== kit.kit_id || result.rater_id !== session.rater_id || String(result.list) !== session.list ||
           result.revision !== snapshot.revision || !validDate(result.submitted_at) ||
           result.draft_rows !== snapshot.responses.length || result.rows !== snapshot.responses.filter(complete).length ||
@@ -188,20 +189,35 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
     return true;
   }
 
-  function shuffle(ids) {
-    for (let index = ids.length - 1; index > 0; index--) {
-      const other = Math.floor(Math.random() * (index + 1));
-      [ids[index], ids[other]] = [ids[other], ids[index]];
-    }
-    return ids;
-  }
-
   function replaceView(html) {
     document.querySelectorAll("audio").forEach(audio => audio.pause());
     app.innerHTML = html;
     app.setAttribute("aria-busy", "false");
     app.focus({ preventScroll: true });
     window.scrollTo(0, 0);
+  }
+
+  async function requestAssignment(id) {
+    if (!endpointConfigured()) throw new Error("Automatic assignment is not configured yet. Please contact the study coordinator.");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 45000);
+    try {
+      const response = await fetch(SUBMIT_URL, { method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ kit_id: kit.kit_id, rater_id: id, protocol: 3, action: "assign" }),
+        mode: "cors", credentials: "omit", redirect: "follow", signal: controller.signal });
+      if (!response.ok) throw new Error("We couldn’t connect to assign your study list. Please try again.");
+      const result = await response.json();
+      if (result.status !== "ok") throw new Error(result.message || "A study list could not be assigned. Please try again.");
+      const expected = kit.trials.filter(trial => String(trial.list) === String(result.list)).map(trial => trial.trial_id);
+      if (result.protocol !== 3 || result.kit_id !== kit.kit_id || result.rater_id !== id || !LISTS.includes(String(result.list)) ||
+          !validDate(result.started) || !Array.isArray(result.order) || result.order.length !== 20 ||
+          new Set(result.order).size !== 20 || !result.order.every(trialId => expected.includes(trialId)) ||
+          !Number.isSafeInteger(result.saved_revision) || result.saved_revision < 0) {
+        throw new Error("The study team's assignment service needs an update. Please contact the coordinator.");
+      }
+      return result;
+    } finally { window.clearTimeout(timeout); }
   }
 
   function showStart(message = "") {
@@ -216,51 +232,65 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
       <form id="start-form" novalidate>
         <div class="start-grid">
           <div><label class="field-label" for="rater-id">Participant ID</label>
-            <input id="rater-id" name="rater_id" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="e.g. R01" required value="${esc(assignedId)}" ${ID_PATTERN.test(assignedId) ? "readonly" : ""} aria-describedby="id-help">
-            <p id="id-help" class="help">Use the ID provided by the study coordinator.</p>
+            <input id="rater-id" name="rater_id" type="text" autocomplete="off" spellcheck="false" value="${esc(participantId)}" readonly aria-describedby="id-help">
+            <p id="id-help" class="help">This ID keeps your progress connected to you.</p>
           </div>
-          <div>${assignedList ? `<span class="field-label">Assigned list</span><div class="assignment">List ${esc(assignedList)} · 20 trials</div>` :
-            `<label class="field-label" for="list-select">Assigned list</label><select id="list-select" required><option value="">Choose your list</option>${LISTS.map(list => `<option value="${list}">List ${list} · 20 trials</option>`).join("")}</select>`}
-            <p class="help">${assignedList ? "Your link has selected the list for you." : "Choose the list given by the study coordinator."}</p>
+          <div><span class="field-label">Your study list</span><div class="assignment">Assigned automatically</div>
+            <p class="help">A study list will be assigned when you begin.</p>
           </div>
         </div>
-        ${params.has("list") && !assignedList ? '<p class="notice warning">The list in this link is invalid. Please select your assigned list.</p>' : ""}
         <p id="start-error" class="notice error" role="alert" ${message ? "" : "hidden"}>${esc(message)}</p>
-        <button class="button" type="submit">Begin listening</button>
+        <button id="begin" class="button" type="submit">Begin listening</button>
         <p class="help">Your answers are sent to the study team automatically as you listen and answer. Progress is also saved on this device. Use the same link and browser to resume, and keep the test in one tab.</p>
       </form>
     </section>`);
 
-    document.getElementById("start-form").addEventListener("submit", event => {
+    document.getElementById("start-form").addEventListener("submit", async event => {
       event.preventDefault();
-      const id = document.getElementById("rater-id").value.trim();
-      const list = assignedList || document.getElementById("list-select").value;
+      if (assigning) return;
       const error = document.getElementById("start-error");
-      if (!ID_PATTERN.test(id) || !LISTS.includes(list)) {
-        error.textContent = "Enter your participant ID (letters, numbers, hyphens or underscores, up to 64 characters) and choose your assigned list.";
+      const button = document.getElementById("begin");
+      if (!ID_PATTERN.test(participantId)) {
+        error.textContent = "This participant link is invalid. Please contact the study coordinator.";
         error.hidden = false;
         return;
       }
+      assigning = true;
+      button.disabled = true;
+      button.textContent = "Assigning your list…";
+      error.hidden = true;
       try {
-        const key = keyFor(list, id);
-        if (!restore(key)) {
+        // Persist the identity before the request, including when browser storage
+        // is unavailable. A retry cannot accidentally reserve another place.
+        const url = new URL(window.location.href);
+        url.searchParams.delete("list");
+        url.searchParams.set("pid", participantId);
+        window.history.replaceState(null, "", url);
+        writeStorage(`listening:${kit.kit_id}:participant-id`, participantId);
+        const assignment = await requestAssignment(participantId);
+        const list = String(assignment.list);
+        const key = keyFor(list, participantId);
+        if (restore(key)) {
+          if (session.started !== assignment.started || JSON.stringify(session.order) !== JSON.stringify(assignment.order)) {
+            throw new Error("Your saved progress belongs to a different session. Please contact the coordinator; your data has been kept.");
+          }
+        } else {
+          if (assignment.completed) throw new Error("This participant has already completed the test. Thank you for taking part.");
+          if (assignment.saved_revision > 0) throw new Error("This participant already has saved answers. Please use the original browser and link, or contact the coordinator.");
           sessionKey = key;
-          session = { version: 1, kit_id: kit.kit_id, rater_id: id, list,
-            started: new Date().toISOString(),
-            order: shuffle(kit.trials.filter(trial => String(trial.list) === list).map(trial => trial.trial_id)),
+          session = { version: 1, kit_id: kit.kit_id, rater_id: participantId, list,
+            started: assignment.started, order: assignment.order,
             index: 0, answers: {}, submission: null,
             sync: { revision: 0, acknowledged: 0, message: "", retryDelay: 5000 } };
         }
-        // Keep the selected identity in the URL as well as localStorage for refreshes.
-        const url = new URL(window.location.href);
-        url.searchParams.set("list", list);
-        url.searchParams.set("pid", id);
-        window.history.replaceState(null, "", url);
         save();
         showSession();
       } catch (failure) {
-        error.textContent = failure.message;
+        error.textContent = failure.name === "AbortError" ? "Assignment took too long. Please try again; your ID has been kept." : failure.message;
         error.hidden = false;
+      } finally {
+        assigning = false;
+        if (button.isConnected) { button.disabled = false; button.textContent = "Begin listening"; }
       }
     });
   }
@@ -484,18 +514,17 @@ const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwUYhljCTqQTVQ_cvrLF
       kit = await response.json();
       validateKit(kit);
       trialsById = new Map(kit.trials.map(trial => [trial.trial_id, trial]));
-      if (assignedList) {
-        const candidate = ID_PATTERN.test(assignedId) ? keyFor(assignedList, assignedId) :
-          (!assignedId ? readStorage(`listening:${kit.kit_id}:last:${assignedList}`) : null);
-        if (candidate) {
-          try {
-            if (restore(candidate)) {
-              if (session.list !== assignedList) throw new Error("The saved session uses a different list. Please contact the study coordinator.");
-              showSession();
-              return;
-            }
-          } catch (failure) { showStart(failure.message); return; }
-        }
+      const identityKey = `listening:${kit.kit_id}:participant-id`;
+      participantId = assignedId || readStorage(identityKey) || `P_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      if (!ID_PATTERN.test(participantId)) { showStart("This participant link is invalid. Please contact the study coordinator."); return; }
+      writeStorage(identityKey, participantId);
+      // List URL parameters are deliberately ignored. Existing sessions resume
+      // their saved allocation; new sessions must reserve a balanced server slot.
+      for (const list of LISTS) {
+        const candidate = keyFor(list, participantId);
+        try {
+          if (restore(candidate)) { showSession(); return; }
+        } catch (failure) { showStart(failure.message); return; }
       }
       showStart();
     } catch (failure) {

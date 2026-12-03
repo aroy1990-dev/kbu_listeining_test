@@ -5,6 +5,7 @@ answer_key.json
 # Participant data and local development files.
 responses_*.json
 responses_*.csv
+*.csv
 .DS_Store
 node_modules/
 __pycache__/
