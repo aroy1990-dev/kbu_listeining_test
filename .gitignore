@@ -1,0 +1,12 @@
+# Critical: keep the private scoring key outside this directory entirely.
+answer_key.json
+**/answer_key.json
+
+# Participant data and local development files.
+responses_*.json
+responses_*.csv
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+*.log

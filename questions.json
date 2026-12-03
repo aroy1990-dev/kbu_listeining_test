@@ -1,0 +1,635 @@
+{
+  "kit_id": "urmp2afc-primary_20",
+  "participant_instructions": {
+    "welcome": "Thank you for helping. You will hear pairs of short music clips and read one caption per pair.",
+    "details": "Each trial: play Clip A and Clip B (10 s each; play them as often as you like), read the caption, and say which clip it describes. Then say whether the caption names an instrument that is not in that clip, and rate how fluent and natural the caption reads (1 = broken, 5 = fully natural). Use headphones in a quiet room."
+  },
+  "questions": [
+    {
+      "field": "choice",
+      "prompt": "Which clip does this caption describe?",
+      "type": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "value": "A",
+          "label": "Matches A"
+        },
+        {
+          "value": "B",
+          "label": "Matches B"
+        },
+        {
+          "value": "cannot_tell",
+          "label": "Cannot tell"
+        }
+      ]
+    },
+    {
+      "field": "wrong_instrument",
+      "prompt": "Wrong instrument mentioned? (an instrument not in the clip you chose; if you could not tell, an instrument in neither clip)",
+      "type": "single_choice",
+      "required": true,
+      "options": [
+        {
+          "value": "yes",
+          "label": "Yes"
+        },
+        {
+          "value": "no",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "field": "fluency",
+      "prompt": "Fluency (1 = broken, 5 = fully natural)",
+      "type": "likert_1_to_5",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "1 (broken)"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "value": 5,
+          "label": "5 (fully natural)"
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "t001",
+      "list": 4,
+      "audio_A": "sb4d4b2f330.flac",
+      "audio_B": "scba291be7e.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a clarinet harmony, keyboard accompaniment and a steady drumming rhythm. The music is upbeat, catchy, cheerful, happy, fresh, perky and buoyant. This music is a Clarinet instrumental."
+    },
+    {
+      "trial_id": "t002",
+      "list": 4,
+      "audio_A": "s08b7d7da99.flac",
+      "audio_B": "s880c3ea13b.flac",
+      "caption": "This music is a lively instrumental piece. The tempo is fast with a lively violin harmony, flute melody, keyboard accompaniment and rhythmic drumming. The music is upbeat, engaging, cheerful, happy, and vivacious."
+    },
+    {
+      "trial_id": "t003",
+      "list": 1,
+      "audio_A": "sc5ffb6d6a3.flac",
+      "audio_B": "s1d5989dead.flac",
+      "caption": "This music is a lively instrumental piece. The tempo is fast with a lively accordion harmony and a steady bass line. The music is upbeat, engaging, simple, and cheerful."
+    },
+    {
+      "trial_id": "t004",
+      "list": 2,
+      "audio_A": "sab301be624.flac",
+      "audio_B": "s91b687c699.flac",
+      "caption": "This music is a classical piece in A minor with a tempo of 176.0 bpm. It features a trumpet playing the main melody, accompanied by a cello in the background. The chord progression includes A minor, G major, and F# major."
+    },
+    {
+      "trial_id": "t005",
+      "list": 4,
+      "audio_A": "s967e640005.flac",
+      "audio_B": "s273faa232d.flac",
+      "caption": "This music is a classical piece featuring a string quartet. The music is instrumental and the genre is classical. The instruments used are a violin and a cello. The music is likely to be slow-paced and melodic, characteristic of classical music."
+    },
+    {
+      "trial_id": "t006",
+      "list": 3,
+      "audio_A": "s273faa232d.flac",
+      "audio_B": "s967e640005.flac",
+      "caption": "The music is a classical piece featuring a violin."
+    },
+    {
+      "trial_id": "t007",
+      "list": 2,
+      "audio_A": "s07ed8e375a.flac",
+      "audio_B": "s92350d1ffa.flac",
+      "caption": "This is a fast-paced, lively piece in the genre of classical music, specifically a brass quintet."
+    },
+    {
+      "trial_id": "t008",
+      "list": 3,
+      "audio_A": "s07ed8e375a.flac",
+      "audio_B": "s92350d1ffa.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a brass instrument, likely a trumpet, playing a lively tune. The music is energetic and vibrant, with the brass instrument being the only instrument used."
+    },
+    {
+      "trial_id": "t009",
+      "list": 1,
+      "audio_A": "s92350d1ffa.flac",
+      "audio_B": "s07ed8e375a.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a trumpet harmony. The music is upbeat, catchy, simple and fun with a trumpet solo. This music is a trumpet instrumental."
+    },
+    {
+      "trial_id": "t010",
+      "list": 2,
+      "audio_A": "scafcbaa072.flac",
+      "audio_B": "saa8b6ac0ee.flac",
+      "caption": "This music is a jazz piece featuring a saxophone solo. The saxophone is the only instrument audible in the audio. The music is melodic and rhythmic, showcasing the saxophone's ability to improvise and create a harmonious melody."
+    },
+    {
+      "trial_id": "t011",
+      "list": 3,
+      "audio_A": "s1d5989dead.flac",
+      "audio_B": "sc5ffb6d6a3.flac",
+      "caption": "The music is a classical piece, likely composed for a woodwind quintet, featuring instruments such as the clarinet, oboe, flute, bassoon, and horn."
+    },
+    {
+      "trial_id": "t012",
+      "list": 3,
+      "audio_A": "saa8b6ac0ee.flac",
+      "audio_B": "scafcbaa072.flac",
+      "caption": "This music is a fast-paced instrumental. The tempo is fast with a saxophone harmony and a steady drumming rhythm. The music is lively, engaging, complex, and vibrant."
+    },
+    {
+      "trial_id": "t013",
+      "list": 2,
+      "audio_A": "s132a7c616b.flac",
+      "audio_B": "s02ae9592e5.flac",
+      "caption": "This music is a trumpet instrumental. The tempo is fast with a lively, upbeat trumpet harmony. The music is spirited, engaging, simple, minimal, happy, cheerful, groovy, youthful and fun. This music is a trumpet instrumental."
+    },
+    {
+      "trial_id": "t014",
+      "list": 4,
+      "audio_A": "s02ae9592e5.flac",
+      "audio_B": "s132a7c616b.flac",
+      "caption": "The music is a lively trumpet solo, likely in a jazz or classical style, with a tempo of 154.2 bpm. The music is energetic and vibrant, with the trumpet playing a lively melody."
+    },
+    {
+      "trial_id": "t015",
+      "list": 4,
+      "audio_A": "s369f824641.flac",
+      "audio_B": "s5110da54b6.flac",
+      "caption": "The music is a classical piece featuring a clarinet and violin, creating a harmonious and melodic atmosphere. The genre is classical, and the instruments are likely played by a conductor, although the specific instruments and conductor are not mentioned."
+    },
+    {
+      "trial_id": "t016",
+      "list": 3,
+      "audio_A": "s18e85acb51.flac",
+      "audio_B": "sab684089bd.flac",
+      "caption": "This is a slow classical piece in G major featuring a violin and a piano. The mood is relaxing and emotional."
+    },
+    {
+      "trial_id": "t017",
+      "list": 2,
+      "audio_A": "sa59ad558d5.flac",
+      "audio_B": "s1fe1dce669.flac",
+      "caption": "This music is a fast instrumental with a flute harmony and a violin accompaniment. The tempo is fast with a 2/4 time signature. The music is lively, simple, and melodic with a flute lead."
+    },
+    {
+      "trial_id": "t018",
+      "list": 1,
+      "audio_A": "s967e640005.flac",
+      "audio_B": "s273faa232d.flac",
+      "caption": "This music is a fast-paced instrumental piece in A minor with a tempo of 97.4 BPM. It features a 4/4 time signature and a chord progression of A minor, C major, and G major."
+    },
+    {
+      "trial_id": "t019",
+      "list": 3,
+      "audio_A": "s02ae9592e5.flac",
+      "audio_B": "s132a7c616b.flac",
+      "caption": "This is a fast-paced, lively piece in the jazz tradition, featuring a trumpet and a trombone."
+    },
+    {
+      "trial_id": "t020",
+      "list": 2,
+      "audio_A": "s5908b7aa46.flac",
+      "audio_B": "sb9f7f1b17f.flac",
+      "caption": "The music is a classical piece featuring a violin playing a melody in the higher register, accompanied by a cello in the lower register. The music is likely to be played in a concert setting, and the style is classical."
+    },
+    {
+      "trial_id": "t021",
+      "list": 1,
+      "audio_A": "s7ef6f5b88e.flac",
+      "audio_B": "s2433afaaa6.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a brass instrument, likely a trumpet, playing a lively tune. The music is energetic and vibrant, with the brass instrument being the only instrument used. The music is likely a part of a jazz or brass band performance."
+    },
+    {
+      "trial_id": "t022",
+      "list": 4,
+      "audio_A": "s1fe1dce669.flac",
+      "audio_B": "sa59ad558d5.flac",
+      "caption": "The music is a lively piece in C major, featuring a flute playing a melody over a guitar accompaniment. The tempo is 100.0 bpm, and the music is in 4/4 time. The combination of the flute and guitar creates a lively and upbeat atmosphere."
+    },
+    {
+      "trial_id": "t023",
+      "list": 3,
+      "audio_A": "s78c6096e6f.flac",
+      "audio_B": "sd76b62ec50.flac",
+      "caption": "This music is a classical instrumental. The tempo is slow with a violin and piano playing a beautiful melody with a cello and viola in harmony. The music is soft, euphonious, emotional, romantic, nostalgic, sentimental, melancholic and pleasant. This music is a Classical Instrumental."
+    },
+    {
+      "trial_id": "t024",
+      "list": 2,
+      "audio_A": "s7175c6708f.flac",
+      "audio_B": "s479bc5d641.flac",
+      "caption": "This is a fast-paced instrumental piece with a trumpet and a piano. The genre is jazz and classical. There are no voices in this piece."
+    },
+    {
+      "trial_id": "t025",
+      "list": 2,
+      "audio_A": "s273faa232d.flac",
+      "audio_B": "s967e640005.flac",
+      "caption": "This is a fast-paced instrumental piece with a cello and a violin playing in a minor key. The music is classical and has a suspenseful mood. It is purely instrumental."
+    },
+    {
+      "trial_id": "t026",
+      "list": 3,
+      "audio_A": "scba291be7e.flac",
+      "audio_B": "sb4d4b2f330.flac",
+      "caption": "This music is a classical piece featuring a flute and a piano. The music is instrumental and the genre is classical. The flute plays a melody while the piano provides accompaniment. The music is serene and peaceful."
+    },
+    {
+      "trial_id": "t027",
+      "list": 4,
+      "audio_A": "sc069c4b016.flac",
+      "audio_B": "sfd0c52ee29.flac",
+      "caption": "This music is a fast instrumental flute piece. The tempo is fast with a lively, cheerful, happy, simple flute harmony. It is melodic, soothing, ambient and simple."
+    },
+    {
+      "trial_id": "t028",
+      "list": 4,
+      "audio_A": "s78c6096e6f.flac",
+      "audio_B": "sd76b62ec50.flac",
+      "caption": "This is a classical music piece. There is a flute playing the main tune. In the background, there is a piano and a bass guitar playing. The atmosphere is sentimental. This piece could be used in the soundtrack of a drama movie that takes place in the old times."
+    },
+    {
+      "trial_id": "t029",
+      "list": 1,
+      "audio_A": "se4b716bb1b.flac",
+      "audio_B": "s937a835887.flac",
+      "caption": "The music is a classical piece featuring a flute and a clarinet."
+    },
+    {
+      "trial_id": "t030",
+      "list": 3,
+      "audio_A": "s91b687c699.flac",
+      "audio_B": "sab301be624.flac",
+      "caption": "This music is a classical piece featuring a violin and a cello. The violin plays a melody while the cello provides a harmonic accompaniment. The music is instrumental and the genre is classical. There are no other instruments or voices present."
+    },
+    {
+      "trial_id": "t031",
+      "list": 1,
+      "audio_A": "sfd0c52ee29.flac",
+      "audio_B": "sc069c4b016.flac",
+      "caption": "This is a piece of classical music, featuring a violin and a piano."
+    },
+    {
+      "trial_id": "t032",
+      "list": 3,
+      "audio_A": "se4b716bb1b.flac",
+      "audio_B": "s937a835887.flac",
+      "caption": "This music is a classical piece in F major with a tempo of 171.0 bpm. It features a flute playing a melody with a piano accompaniment. The music has a lively and cheerful mood, with a 4/4 time signature and a chord progression of F major, D# major, and C major."
+    },
+    {
+      "trial_id": "t033",
+      "list": 3,
+      "audio_A": "s2433afaaa6.flac",
+      "audio_B": "s7ef6f5b88e.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a vibrant, perky, buoyant, peppy, youthful, fun, and cheerful trumpet harmony. It is bright, simple, light and catchy."
+    },
+    {
+      "trial_id": "t034",
+      "list": 4,
+      "audio_A": "s91b687c699.flac",
+      "audio_B": "sab301be624.flac",
+      "caption": "This music is a classical instrumental. The tempo is slow with a cello and a trumpet playing a melancholic melody with no percussion. The music is soft, pensive, melancholic, emotional, romantic, reflective and sentimental. This music is a Western Classical."
+    },
+    {
+      "trial_id": "t035",
+      "list": 1,
+      "audio_A": "s880c3ea13b.flac",
+      "audio_B": "s08b7d7da99.flac",
+      "caption": "This music is a fast-paced instrumental with a lively violin harmony and flute melody. The tempo is upbeat and the violin and flute play in a classical style. The music is melodic, soothing, and has a rich sound."
+    },
+    {
+      "trial_id": "t036",
+      "list": 3,
+      "audio_A": "s3a88d04296.flac",
+      "audio_B": "s09732b81b6.flac",
+      "caption": "This music is a fast-paced instrumental. The tempo is fast with a lively trumpet harmony. The music is upbeat, engaging, simple, fun, cheerful, happy and groovy. This music is a trumpet instrumental."
+    },
+    {
+      "trial_id": "t037",
+      "list": 4,
+      "audio_A": "s07ed8e375a.flac",
+      "audio_B": "s92350d1ffa.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a spirited trumpet harmony. The music is upbeat, engaging, buoyant, perky, cheerful, happy, enthusiastic and fun. This music is a Western Classical."
+    },
+    {
+      "trial_id": "t038",
+      "list": 2,
+      "audio_A": "sfd0c52ee29.flac",
+      "audio_B": "sc069c4b016.flac",
+      "caption": "The music is a lively piece in C major, with a tempo of 100.0 bpm, featuring a violin playing a melody in a 4/4 time signature. The music is described as lively, with the violin playing a melody that is characteristic of the piece."
+    },
+    {
+      "trial_id": "t039",
+      "list": 3,
+      "audio_A": "s1fe1dce669.flac",
+      "audio_B": "sa59ad558d5.flac",
+      "caption": "This music is a lively piece of classical music, featuring a flute and a harpsichord."
+    },
+    {
+      "trial_id": "t040",
+      "list": 2,
+      "audio_A": "sda4dbd5224.flac",
+      "audio_B": "s9157a45839.flac",
+      "caption": "The music is a classical piece featuring a violin and a cello."
+    },
+    {
+      "trial_id": "t041",
+      "list": 1,
+      "audio_A": "sa59ad558d5.flac",
+      "audio_B": "s1fe1dce669.flac",
+      "caption": "This music is a fast instrumental. The tempo is fast with a lively, cheerful and happy Western Classical piece with a flute harmony and a piano accompaniment. The music is upbeat, engaging, simple, catchy, cheerful and happy."
+    },
+    {
+      "trial_id": "t042",
+      "list": 4,
+      "audio_A": "s3a88d04296.flac",
+      "audio_B": "s09732b81b6.flac",
+      "caption": "This music is a classical piece featuring a brass quintet."
+    },
+    {
+      "trial_id": "t043",
+      "list": 2,
+      "audio_A": "s18e85acb51.flac",
+      "audio_B": "sab684089bd.flac",
+      "caption": "This music is a slow tempo classical piece in E minor. The music is a beautiful combination of violin and piano. The music is emotional, passionate, melancholic, nostalgic, and sentimental. This music is a Violin and Piano instrumental."
+    },
+    {
+      "trial_id": "t044",
+      "list": 4,
+      "audio_A": "s5908b7aa46.flac",
+      "audio_B": "sb9f7f1b17f.flac",
+      "caption": "This music is a fast instrumental. The tempo is fast with a cello and violin playing a lively, complex, rich, sophisticated, intense, and intense harmony. This music is a Violin/Cello instrumental."
+    },
+    {
+      "trial_id": "t045",
+      "list": 1,
+      "audio_A": "s9157a45839.flac",
+      "audio_B": "sda4dbd5224.flac",
+      "caption": "This music is a classical instrumental. The tempo is slow with a cello and violin playing a melancholic melody with a piano accompaniment. The music is soft, emotional, sad, pensive, wistful, nostalgic, poignant, reflective and sentimental. This music is a Violin and Cello Classical Instrumental."
+    },
+    {
+      "trial_id": "t046",
+      "list": 3,
+      "audio_A": "s7175c6708f.flac",
+      "audio_B": "s479bc5d641.flac",
+      "caption": "This is a fast-paced instrumental trumpet piece with a jazzy and groovy feel. The atmosphere is energetic and suitable for a movie soundtrack. It is purely instrumental."
+    },
+    {
+      "trial_id": "t047",
+      "list": 2,
+      "audio_A": "s78c6096e6f.flac",
+      "audio_B": "sd76b62ec50.flac",
+      "caption": "This music is a classical piece featuring a violin and a piano. The genre is classical and the mood is serene. The instruments are violin and piano."
+    },
+    {
+      "trial_id": "t048",
+      "list": 4,
+      "audio_A": "scafcbaa072.flac",
+      "audio_B": "saa8b6ac0ee.flac",
+      "caption": "This music is a fast-paced instrumental. The tempo is fast with a tenor saxophone playing a jazzy melody with no other instrumentation. The music is energetic, complex, groovy, passionate, enthusiastic and engaging. This music is a Jazz instrumental."
+    },
+    {
+      "trial_id": "t049",
+      "list": 3,
+      "audio_A": "s9157a45839.flac",
+      "audio_B": "sda4dbd5224.flac",
+      "caption": "The music is classical, featuring a string quartet with a violin and cello playing a melody. The music is calm and relaxing, with a classical style."
+    },
+    {
+      "trial_id": "t050",
+      "list": 1,
+      "audio_A": "s02ae9592e5.flac",
+      "audio_B": "s132a7c616b.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a spirited trumpet harmony. The music is upbeat, engaging, buoyant, perky, cheerful, happy, enthusiastic and fun."
+    },
+    {
+      "trial_id": "t051",
+      "list": 1,
+      "audio_A": "s10083d37d8.flac",
+      "audio_B": "s1a6327deca.flac",
+      "caption": "This music is a classical piece featuring a violin and a cello. The music is in F major, with a 3/4 time signature, and a tempo of 90.8 bpm. The instruments are playing in harmony, creating a beautiful and melodic piece."
+    },
+    {
+      "trial_id": "t052",
+      "list": 4,
+      "audio_A": "s2433afaaa6.flac",
+      "audio_B": "s7ef6f5b88e.flac",
+      "caption": "This is a piece of traditional music from the Western Classical genre, featuring a brass band."
+    },
+    {
+      "trial_id": "t053",
+      "list": 1,
+      "audio_A": "s18e85acb51.flac",
+      "audio_B": "sab684089bd.flac",
+      "caption": "This music is a classical piece featuring a violin and a cello. The music is instrumental and the genre is classical. The mood is serene and the instruments are in harmony, creating a beautiful and calming atmosphere."
+    },
+    {
+      "trial_id": "t054",
+      "list": 1,
+      "audio_A": "s369f824641.flac",
+      "audio_B": "s5110da54b6.flac",
+      "caption": "The music is a classical piece in G major with a tempo of 176.0 bpm, featuring a clarinet playing a melody with a violin accompaniment. The chord progression includes G major, C major, and D major."
+    },
+    {
+      "trial_id": "t055",
+      "list": 4,
+      "audio_A": "s10083d37d8.flac",
+      "audio_B": "s1a6327deca.flac",
+      "caption": "The music is a classical piece, likely performed by a string quartet, featuring the violin."
+    },
+    {
+      "trial_id": "t056",
+      "list": 3,
+      "audio_A": "s10083d37d8.flac",
+      "audio_B": "s1a6327deca.flac",
+      "caption": "This is a classical music piece. There is a violin and a piano playing a slow tempo melody. The atmosphere is sentimental. This piece could be used in the soundtrack of a drama movie during a scene of reflection."
+    },
+    {
+      "trial_id": "t057",
+      "list": 1,
+      "audio_A": "s479bc5d641.flac",
+      "audio_B": "s7175c6708f.flac",
+      "caption": "This is a classical music piece. There is a trumpet playing a melody accompanied by a piano. The atmosphere is elegant. This piece could be used as a soundtrack in a documentary about classical music."
+    },
+    {
+      "trial_id": "t058",
+      "list": 4,
+      "audio_A": "s9157a45839.flac",
+      "audio_B": "sda4dbd5224.flac",
+      "caption": "This music is a classical instrumental. The tempo is slow with a violin and cello playing a melancholic melody with a piano accompaniment. The music is soft, emotional, sad, sentimental, nostalgic, poignant, and delicate. This music is a Classical Violin and Cello Piece."
+    },
+    {
+      "trial_id": "t059",
+      "list": 4,
+      "audio_A": "sab684089bd.flac",
+      "audio_B": "s18e85acb51.flac",
+      "caption": "The music is a classical piece featuring a violin and a cello."
+    },
+    {
+      "trial_id": "t060",
+      "list": 1,
+      "audio_A": "sab301be624.flac",
+      "audio_B": "s91b687c699.flac",
+      "caption": "This music is a classical instrumental. The tempo is slow with a cello and trumpet playing a melancholic melody with a violin harmony. The music is soft, pensive, melancholic, emotional, nostalgic, sad, and sentimental. This music is a movie soundtrack."
+    },
+    {
+      "trial_id": "t061",
+      "list": 2,
+      "audio_A": "scba291be7e.flac",
+      "audio_B": "sb4d4b2f330.flac",
+      "caption": "This music is a classical piece in the style of the Renaissance, featuring a flute and a harpsichord."
+    },
+    {
+      "trial_id": "t062",
+      "list": 1,
+      "audio_A": "s3a88d04296.flac",
+      "audio_B": "s09732b81b6.flac",
+      "caption": "This is a classical music piece. It is instrumental. The main instruments are brass instruments. There is a trombone and a trumpet playing a melody. The music is sophisticated and elegant."
+    },
+    {
+      "trial_id": "t063",
+      "list": 2,
+      "audio_A": "s369f824641.flac",
+      "audio_B": "s5110da54b6.flac",
+      "caption": "This music is a fast instrumental. The tempo is fast with a clarinet melody and violin accompaniment. The music is lively, simple, happy, cheerful, playful, light , warm and soft. This music is a Clarinet and Violin instrumental."
+    },
+    {
+      "trial_id": "t064",
+      "list": 1,
+      "audio_A": "saa8b6ac0ee.flac",
+      "audio_B": "scafcbaa072.flac",
+      "caption": "This is a piece of free jazz music, featuring a saxophone and a keyboard."
+    },
+    {
+      "trial_id": "t065",
+      "list": 3,
+      "audio_A": "sc069c4b016.flac",
+      "audio_B": "sfd0c52ee29.flac",
+      "caption": "This music is a fast-paced instrumental with a lively violin harmony and a flute melody. The music is upbeat, energetic, and engaging. It is a Western Classical piece with a tempo of 103.9 bpm and a 4/4 time signature."
+    },
+    {
+      "trial_id": "t066",
+      "list": 3,
+      "audio_A": "s880c3ea13b.flac",
+      "audio_B": "s08b7d7da99.flac",
+      "caption": "This music is a classical piece featuring a symphony orchestra. The genre is classical and the mood is harmonious. The instruments include a violin and a piano. The music is played in a symphony orchestra setting."
+    },
+    {
+      "trial_id": "t067",
+      "list": 3,
+      "audio_A": "sb9f7f1b17f.flac",
+      "audio_B": "s5908b7aa46.flac",
+      "caption": "This music is a classical instrumental. The tempo is fast with a lively, engaging and intense violin harmony with a cello accompaniment. The music is spirited, engaging, enigmatic, complex, passionate, intense, emphatic and emphatic."
+    },
+    {
+      "trial_id": "t068",
+      "list": 4,
+      "audio_A": "se4b716bb1b.flac",
+      "audio_B": "s937a835887.flac",
+      "caption": "This music is a fast-paced instrumental with a flute and oboe playing a lively melody. The tempo is allegro and the time signature is 3/4. It is a simple, yet engaging piece."
+    },
+    {
+      "trial_id": "t069",
+      "list": 4,
+      "audio_A": "s479bc5d641.flac",
+      "audio_B": "s7175c6708f.flac",
+      "caption": "This is a piece of Indian classical music, featuring the trumpet and tabla."
+    },
+    {
+      "trial_id": "t070",
+      "list": 1,
+      "audio_A": "s78c6096e6f.flac",
+      "audio_B": "sd76b62ec50.flac",
+      "caption": "The music is a classical piece featuring a violin and a clarinet."
+    },
+    {
+      "trial_id": "t071",
+      "list": 3,
+      "audio_A": "s5110da54b6.flac",
+      "audio_B": "s369f824641.flac",
+      "caption": "The music is a classical piece featuring a clarinet and a violin."
+    },
+    {
+      "trial_id": "t072",
+      "list": 4,
+      "audio_A": "s1d5989dead.flac",
+      "audio_B": "sc5ffb6d6a3.flac",
+      "caption": "The music is classical, featuring a harmonious blend of a clarinet and a piano, creating a serene and melodic atmosphere."
+    },
+    {
+      "trial_id": "t073",
+      "list": 2,
+      "audio_A": "sc5ffb6d6a3.flac",
+      "audio_B": "s1d5989dead.flac",
+      "caption": "This music is a fast-paced instrumental. The tempo is fast with a clarinet melody and keyboard accompaniment. The music is lively, simple, happy, cheerful, playful, light hearted, fun, carefree and upbeat. This music is a Clarinet instrumental."
+    },
+    {
+      "trial_id": "t074",
+      "list": 2,
+      "audio_A": "s2433afaaa6.flac",
+      "audio_B": "s7ef6f5b88e.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a vibrant brass band with the lead on the trumpet. The music is upbeat, catchy, engaging, perky, happy, cheerful, peppy and buoyant."
+    },
+    {
+      "trial_id": "t075",
+      "list": 2,
+      "audio_A": "s880c3ea13b.flac",
+      "audio_B": "s08b7d7da99.flac",
+      "caption": "This music is a classical piece, featuring a flute and a harpsichord."
+    },
+    {
+      "trial_id": "t076",
+      "list": 2,
+      "audio_A": "s09732b81b6.flac",
+      "audio_B": "s3a88d04296.flac",
+      "caption": "This music is a lively instrumental. The tempo is fast with a trombone playing the lead melody with a tuba and a clarinet in harmony. The music is upbeat, catchy, happy, cheerful, playful and vivacious. This music is a Jazz instrumental."
+    },
+    {
+      "trial_id": "t077",
+      "list": 1,
+      "audio_A": "scba291be7e.flac",
+      "audio_B": "sb4d4b2f330.flac",
+      "caption": "This music is a fast-paced instrumental. The tempo is fast with a lively clarinet harmony and keyboard accompaniment. The music is upbeat, catchy, simple, fun, cheerful, happy, groovy, youthful and lively. This music is a Clarinet instrumental."
+    },
+    {
+      "trial_id": "t078",
+      "list": 2,
+      "audio_A": "s1a6327deca.flac",
+      "audio_B": "s10083d37d8.flac",
+      "caption": "This is a classical piece in the style of a minuet. It is instrumental only with a violin and a harpsichord. The genre is classical and the mood is lively. This piece could be used in the soundtrack of a movie during a ballroom dance scene."
+    },
+    {
+      "trial_id": "t079",
+      "list": 2,
+      "audio_A": "s937a835887.flac",
+      "audio_B": "se4b716bb1b.flac",
+      "caption": "The music is a classical piece featuring a flute and a piano, creating a harmonious and melodic atmosphere."
+    },
+    {
+      "trial_id": "t080",
+      "list": 1,
+      "audio_A": "s5908b7aa46.flac",
+      "audio_B": "sb9f7f1b17f.flac",
+      "caption": "This music is a classical piece featuring a violin and a piano."
+    }
+  ]
+}

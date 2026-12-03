@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12675d">
+  <meta name="description" content="A short listening study comparing music clips and captions.">
+  <title>Caption Listening Test</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to the listening test</a>
+  <main class="shell">
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Caption Listening Test home">Caption Listening Test</a>
+      <span class="study-tag">Music &amp; language</span>
+    </header>
+    <div id="storage-warning" class="notice warning" role="alert" hidden></div>
+    <div id="sync-warning" class="notice warning" role="status" hidden></div>
+    <div id="app" tabindex="-1" aria-busy="true">
+      <section class="card centered" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Loading the listening test…</p>
+      </section>
+    </div>
+    <noscript><p class="notice warning">Please enable JavaScript to take this listening test.</p></noscript>
+    <footer class="site-footer">Take your time. You can replay each clip as often as you like.</footer>
+  </main>
+</body>
+</html>
